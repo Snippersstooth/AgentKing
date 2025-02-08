@@ -1,122 +1,238 @@
-# AgentKing AI Chat Application
+# 🤖 AgentKing AI Chat Application
 
-AgentKing is a modern, feature-rich AI chat application that supports both local LLMs through LM Studio and Google's Gemini models. Built with React and Material-UI, it offers a sleek interface and advanced configuration options for AI interactions.
+<div align="center">
+
+[![GitHub license](https://img.shields.io/github/license/Snippersstooth/AgentKing)](https://github.com/Snippersstooth/AgentKing/blob/main/LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Snippersstooth/AgentKing)](https://github.com/Snippersstooth/AgentKing/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/Snippersstooth/AgentKing)](https://github.com/Snippersstooth/AgentKing/issues)
+[![GitHub forks](https://img.shields.io/github/forks/Snippersstooth/AgentKing)](https://github.com/Snippersstooth/AgentKing/network)
+
+AgentKing is a powerful, modern AI chat application that brings together the best of both worlds - Google's cutting-edge Gemini models and local LLMs through LM Studio. Built with React and Material-UI, it offers an intuitive, beautiful interface with advanced AI configuration options.
+
+[Getting Started](#getting-started) • [Features](#features) • [Installation](#installation) • [Documentation](#documentation) • [Contributing](#contributing)
 
 ![AgentKing Screenshot](screenshot.png)
 
-## Features
+</div>
 
-- 🤖 Dual Model Support:
-  - Google Gemini Models (2.0 and 1.5 series)
-  - Local LLMs through LM Studio
-- ⚡ Real-time Streaming Responses
-- 🎨 Beautiful Dark Theme UI
-- ⚙️ Advanced Model Configuration:
-  - Temperature control
-  - Top-P and Top-K settings
+## ✨ Features
+
+### Core Capabilities
+- 🌟 **Dual Model Support**
+  - Latest Google Gemini Models (2.0 and 1.5 series)
+  - Local LLM integration via LM Studio
+  - Seamless switching between models
+- 🚀 **High Performance**
+  - Real-time response streaming
+  - Optimized context handling
+  - Efficient memory management
+
+### User Interface
+- 🎨 **Modern Design**
+  - Sleek dark theme
+  - Responsive layout
+  - Intuitive controls
+  - Code syntax highlighting
+- 📱 **Cross-Platform**
+  - Desktop-optimized interface
+  - Mobile-responsive design
+  - Consistent experience across devices
+
+### Advanced Features
+- ⚙️ **Customizable Model Settings**
+  - Temperature fine-tuning (0.0 - 1.0)
+  - Top-P and Top-K parameter control
   - Custom system prompts
-  - Safety settings
-- 🔄 Context Window Management
-- 🛡️ Configurable Safety Settings
-- 💬 Multi-Modal Chat Support
-- 🔧 JSON Mode & Structured Output
-- 🚀 Function Calling Capabilities
+  - Adjustable context window
+- 🛡️ **Safety Controls**
+  - Configurable content filtering
+  - Multi-level safety thresholds
+  - Customizable blocked topics
+- 🔧 **Developer Tools**
+  - JSON mode for structured output
+  - Function calling capabilities
+  - Debugging options
+  - Performance monitoring
 
-## Prerequisites
+## 🚀 Getting Started
 
-Before you begin, ensure you have the following installed:
+### Prerequisites
+
+Ensure you have the following installed:
 - Node.js (v16.0.0 or higher)
 - npm (v7.0.0 or higher)
-- LM Studio (for local model support)
-- A Google Gemini API key (for Gemini model support)
+- LM Studio (for local models)
+- Google Gemini API key
 
-## Installation
+### Quick Start
 
-1. Clone the repository:
-\`\`\`bash
-git clone https://github.com/Snippersstooth/AgentKing.git
-cd AgentKing
+1. **Clone and Install:**
+   \`\`\`bash
+   git clone https://github.com/Snippersstooth/AgentKing.git
+   cd AgentKing
+   npm install
+   \`\`\`
+
+2. **Configure Environment:**
+   \`\`\`bash
+   cp .env.example .env
+   # Edit .env with your API keys
+   \`\`\`
+
+3. **Launch:**
+   \`\`\`bash
+   npm run dev
+   # Open http://localhost:5173
+   \`\`\`
+
+## 📖 Documentation
+
+### Model Configuration
+
+#### Gemini Models
+
+\`\`\`javascript
+{
+  "model": "gemini-2.0-pro",
+  "temperature": 0.7,
+  "topP": 0.95,
+  "topK": 40,
+  "maxOutputTokens": 8192
+}
 \`\`\`
 
-2. Install dependencies:
-\`\`\`bash
-npm install
-\`\`\`
+- **Temperature**: Controls creativity (0.0 = deterministic, 1.0 = creative)
+- **Top-P**: Nucleus sampling parameter (lower = more focused)
+- **Top-K**: Vocabulary limitation (lower = more precise)
 
-3. Create a .env file in the root directory:
-\`\`\`bash
-cp .env.example .env
-\`\`\`
+#### Local Models (LM Studio)
 
-4. Add your Gemini API key to the .env file:
-\`\`\`
-GEMINI_API_KEY=your-gemini-api-key-here
-LOCAL_SERVER_URL=http://localhost:1234/v1
-\`\`\`
+1. **Setup:**
+   - Launch LM Studio
+   - Load your preferred model
+   - Start the local server
 
-## Running the Application
-
-1. Start the development server:
-\`\`\`bash
-npm run dev
-\`\`\`
-
-2. Open your browser and navigate to \`http://localhost:5173\`
-
-## Using Local Models with LM Studio
-
-1. Download and install LM Studio
-2. Load your preferred local model in LM Studio
-3. Start the local server in LM Studio
-4. In AgentKing, go to Settings > Models
-5. Configure the Local Server URL (default: http://localhost:1234/v1)
-6. Select your loaded model from the dropdown
-
-## Using Gemini Models
-
-1. Ensure you have a valid Gemini API key in your .env file
-2. In AgentKing, go to Settings > Models
-3. Select a Gemini model from the available options
-4. Configure model settings in the Advanced Settings tab
-
-## Advanced Configuration
-
-### Model Settings
-- Temperature: Controls response randomness (0.0 - 1.0)
-- Top-P: Controls diversity via nucleus sampling
-- Top-K: Limits vocabulary for next-token selection
-- System Prompt: Sets the AI's behavior and context
+2. **Connection:**
+   - Default URL: \`http://localhost:1234/v1\`
+   - Configurable port and endpoint
+   - Automatic model detection
 
 ### Safety Settings
-- Harassment
-- Hate Speech
-- Sexually Explicit Content
-- Dangerous Content
 
-Each safety category can be configured with different threshold levels.
+Configure content filtering across four categories:
+- **Harassment**: Prevent abusive content
+- **Hate Speech**: Filter discriminatory language
+- **Sexual Content**: Control explicit material
+- **Dangerous Content**: Block harmful instructions
 
-## Contributing
+Each category supports four threshold levels:
+- \`BLOCK_NONE\`
+- \`BLOCK_LOW_AND_ABOVE\`
+- \`BLOCK_MEDIUM_AND_ABOVE\`
+- \`BLOCK_HIGH_AND_ABOVE\`
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### System Prompts
 
-1. Fork the repository
-2. Create your feature branch (\`git checkout -b feature/AmazingFeature\`)
-3. Commit your changes (\`git commit -m 'Add some AmazingFeature'\`)
-4. Push to the branch (\`git push origin feature/AmazingFeature\`)
-5. Open a Pull Request
+Customize AI behavior with system prompts:
 
-## License
+\`\`\`
+You are a helpful AI assistant powered by [Model Name].
+Your primary goals are:
+1. Provide accurate information
+2. Maintain safety guidelines
+3. Respect user preferences
+\`\`\`
+
+## 🛠️ Development
+
+### Project Structure
+
+\`\`\`
+AgentKing/
+├── src/
+│   ├── components/     # UI components
+│   ├── hooks/         # Custom React hooks
+│   ├── constants/     # Configuration constants
+│   └── assets/        # Static resources
+├── public/           # Public assets
+└── config/          # Configuration files
+\`\`\`
+
+### Key Technologies
+
+- **Frontend**: React 18, Material-UI v5
+- **Build Tool**: Vite
+- **AI Integration**: 
+  - Google Generative AI SDK
+  - LM Studio API
+- **State Management**: React Hooks
+- **Styling**: Emotion (CSS-in-JS)
+
+## 🤝 Contributing
+
+We welcome contributions! Here's how you can help:
+
+1. **Code Contributions**
+   - Fork the repository
+   - Create a feature branch
+   - Submit a pull request
+
+2. **Bug Reports**
+   - Use the issue tracker
+   - Include reproduction steps
+   - Attach relevant screenshots
+
+3. **Feature Requests**
+   - Open a discussion
+   - Provide use cases
+   - Suggest implementations
+
+### Development Workflow
+
+1. **Setup:**
+   \`\`\`bash
+   git clone https://github.com/YourUsername/AgentKing.git
+   cd AgentKing
+   npm install
+   \`\`\`
+
+2. **Branch:**
+   \`\`\`bash
+   git checkout -b feature/YourFeature
+   \`\`\`
+
+3. **Commit:**
+   \`\`\`bash
+   git commit -m "feat: add amazing feature"
+   \`\`\`
+
+4. **Push:**
+   \`\`\`bash
+   git push origin feature/YourFeature
+   \`\`\`
+
+## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
-- Google Gemini API
-- LM Studio
-- React
-- Material-UI
-- Vite
+- [Google Gemini API](https://ai.google.dev/) - Advanced language models
+- [LM Studio](https://lmstudio.ai/) - Local model management
+- [React](https://reactjs.org/) - UI framework
+- [Material-UI](https://mui.com/) - Component library
+- [Vite](https://vitejs.dev/) - Build tool
 
-## Support
+## 💬 Support
 
-If you encounter any issues or have questions, please [open an issue](https://github.com/Snippersstooth/AgentKing/issues) on GitHub.
+Need help? We're here for you!
+
+- 📝 [Open an issue](https://github.com/Snippersstooth/AgentKing/issues)
+- 💡 [Feature requests](https://github.com/Snippersstooth/AgentKing/issues/new)
+- 🤝 [Contributing guidelines](CONTRIBUTING.md)
+
+---
+
+<div align="center">
+Made with ❤️ by the AgentKing team
+</div>
