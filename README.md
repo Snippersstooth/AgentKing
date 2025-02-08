@@ -67,23 +67,23 @@ Ensure you have the following installed:
 ### Quick Start
 
 1. **Clone and Install:**
-   \`\`\`bash
-   git clone https://github.com/Snippersstooth/AgentKing.git
-   cd AgentKing
-   npm install
-   \`\`\`
+```bash
+git clone https://github.com/Snippersstooth/AgentKing.git
+cd AgentKing
+npm install
+```
 
 2. **Configure Environment:**
-   \`\`\`bash
-   cp .env.example .env
-   # Edit .env with your API keys
-   \`\`\`
+```bash
+cp .env.example .env
+# Edit .env with your API keys
+```
 
 3. **Launch:**
-   \`\`\`bash
-   npm run dev
-   # Open http://localhost:5173
-   \`\`\`
+```bash
+npm run dev
+# Open http://localhost:5173
+```
 
 ## 📖 Documentation
 
@@ -91,7 +91,7 @@ Ensure you have the following installed:
 
 #### Gemini Models
 
-\`\`\`javascript
+```javascript
 {
   "model": "gemini-2.0-pro",
   "temperature": 0.7,
@@ -99,7 +99,7 @@ Ensure you have the following installed:
   "topK": 40,
   "maxOutputTokens": 8192
 }
-\`\`\`
+```
 
 - **Temperature**: Controls creativity (0.0 = deterministic, 1.0 = creative)
 - **Top-P**: Nucleus sampling parameter (lower = more focused)
@@ -135,19 +135,19 @@ Each category supports four threshold levels:
 
 Customize AI behavior with system prompts:
 
-\`\`\`
+```plaintext
 You are a helpful AI assistant powered by [Model Name].
 Your primary goals are:
 1. Provide accurate information
 2. Maintain safety guidelines
 3. Respect user preferences
-\`\`\`
+```
 
 ## 🛠️ Development
 
 ### Project Structure
 
-\`\`\`
+```
 AgentKing/
 ├── src/
 │   ├── components/     # UI components
@@ -156,7 +156,7 @@ AgentKing/
 │   └── assets/        # Static resources
 ├── public/           # Public assets
 └── config/          # Configuration files
-\`\`\`
+```
 
 ### Key Technologies
 
@@ -190,26 +190,26 @@ We welcome contributions! Here's how you can help:
 ### Development Workflow
 
 1. **Setup:**
-   \`\`\`bash
-   git clone https://github.com/YourUsername/AgentKing.git
-   cd AgentKing
-   npm install
-   \`\`\`
+```bash
+git clone https://github.com/YourUsername/AgentKing.git
+cd AgentKing
+npm install
+```
 
 2. **Branch:**
-   \`\`\`bash
-   git checkout -b feature/YourFeature
-   \`\`\`
+```bash
+git checkout -b feature/YourFeature
+```
 
 3. **Commit:**
-   \`\`\`bash
-   git commit -m "feat: add amazing feature"
-   \`\`\`
+```bash
+git commit -m "feat: add amazing feature"
+```
 
 4. **Push:**
-   \`\`\`bash
-   git push origin feature/YourFeature
-   \`\`\`
+```bash
+git push origin feature/YourFeature
+```
 
 ## 📄 License
 
