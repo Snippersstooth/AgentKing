@@ -159,15 +159,6 @@ const AdvancedModelConfig = ({
     updateModelConfig(selectedGeminiModel, { [key]: event.target.checked });
   };
 
-  const handleSafetyChange = (key) => (event) => {
-    updateModelConfig(selectedGeminiModel, {
-      safetySettings: {
-        ...activeConfig.safetySettings,
-        [key]: event.target.value
-      }
-    });
-  };
-
   const handleSystemPromptChange = (event) => {
     updateModelConfig(selectedGeminiModel, { systemPrompt: event.target.value });
   };
@@ -287,46 +278,6 @@ const AdvancedModelConfig = ({
               sx={{ color: '#2196f3' }}
             />
           </Box>
-        </Box>
-      </Box>
-
-      <Box sx={{ bgcolor: '#141414', p: 2, borderRadius: 1 }}>
-        <Typography sx={{ mb: 2, color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem' }}>
-          Safety Settings
-        </Typography>
-        
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {Object.entries(activeConfig.safetySettings).map(([key, value]) => (
-            <Box key={key}>
-              <Typography sx={{ mb: 1, color: 'rgba(255,255,255,0.9)', fontSize: '0.85rem' }}>
-                {key.charAt(0).toUpperCase() + key.slice(1)}
-              </Typography>
-              <Select
-                value={value}
-                onChange={handleSafetyChange(key)}
-                fullWidth
-                size="small"
-                sx={{
-                  bgcolor: '#0a0a0a',
-                  color: '#fff',
-                  '& .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'rgba(255,255,255,0.2)'
-                  },
-                  '&:hover .MuiOutlinedInput-notchedOutline': {
-                    borderColor: 'rgba(255,255,255,0.3)'
-                  },
-                  '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                    borderColor: '#2196f3'
-                  }
-                }}
-              >
-                <MenuItem value="BLOCK_NONE">Block None</MenuItem>
-                <MenuItem value="BLOCK_LOW_AND_ABOVE">Block Low & Above</MenuItem>
-                <MenuItem value="BLOCK_MEDIUM_AND_ABOVE">Block Medium & Above</MenuItem>
-                <MenuItem value="BLOCK_HIGH_AND_ABOVE">Block High & Above</MenuItem>
-              </Select>
-            </Box>
-          ))}
         </Box>
       </Box>
 
@@ -558,7 +509,7 @@ const SettingsDrawer = ({
                   <Box sx={{ 
                     display: 'flex', 
                     gap: 1.5, 
-                    alignItems: 'center',
+                    alignItems: 'center', 
                     position: 'relative'
                   }}>
                     <Box

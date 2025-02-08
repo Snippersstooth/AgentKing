@@ -31,12 +31,6 @@ export const useSettings = () => {
     GEMINI_MODELS.forEach(model => {
       initialConfigs[model.id] = {
         ...model.generationConfig,
-        safetySettings: {
-          harassment: 'BLOCK_MEDIUM_AND_ABOVE',
-          hateSpeech: 'BLOCK_MEDIUM_AND_ABOVE',
-          sexuallyExplicit: 'BLOCK_MEDIUM_AND_ABOVE',
-          dangerousContent: 'BLOCK_MEDIUM_AND_ABOVE'
-        },
         contextWindow: model.maxInputTokens,
         useJsonMode: model.capabilities.jsonMode || false,
         useStructuredOutput: model.capabilities.structuredOutput || false,
@@ -75,12 +69,6 @@ export const useSettings = () => {
     if (model) {
       const defaultConfig = {
         ...model.generationConfig,
-        safetySettings: {
-          harassment: 'BLOCK_MEDIUM_AND_ABOVE',
-          hateSpeech: 'BLOCK_MEDIUM_AND_ABOVE',
-          sexuallyExplicit: 'BLOCK_MEDIUM_AND_ABOVE',
-          dangerousContent: 'BLOCK_MEDIUM_AND_ABOVE'
-        },
         contextWindow: model.maxInputTokens,
         useJsonMode: model.capabilities.jsonMode || false,
         useStructuredOutput: model.capabilities.structuredOutput || false,
@@ -198,7 +186,6 @@ export const useSettings = () => {
     setUseLocal,
     localServerUrl,
     isServerUrlValid,
-    // New advanced settings exports
     modelConfigs,
     activeConfig,
     updateModelConfig,

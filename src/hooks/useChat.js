@@ -128,38 +128,38 @@ export const useChat = (modelConfigs) => {
       // Get the active configuration for this model
       const currentConfig = modelConfigs?.[modelName] || modelConfig.generationConfig;
 
+      // Extract only the supported generation config parameters
+      const generationConfig = {
+        temperature: currentConfig.temperature,
+        topP: currentConfig.topP,
+        topK: currentConfig.topK,
+        maxOutputTokens: currentConfig.maxOutputTokens,
+      };
+
       const model = genAI.getGenerativeModel({ 
         model: modelName,
-        generationConfig: {
-          ...currentConfig,
-          safetySettings: Object.entries(currentConfig.safetySettings || {}).map(([category, threshold]) => ({
-            category: `HARM_CATEGORY_${category.toUpperCase()}`,
-            threshold
-          }))
-        }
+        generationConfig
       });
       
       // Create chat history with enhanced context handling
-      const history = [
-        // Add system prompt as the first message if available
-        ...(currentConfig.systemPrompt ? [{
-          role: 'model',
-          parts: [{ text: currentConfig.systemPrompt }]
-        }] : []),
-        // Add conversation history
-        ...messages.map(msg => ({
-          role: msg.sender === 'user' ? 'user' : 'model',
-          parts: [{ text: msg.text }]
-        }))
-      ];
-      
+      const history = messages.map(msg => ({
+        role: msg.sender === 'user' ? 'user' : 'model',
+        parts: [{ text: msg.text }]
+      }));
+
+      // Initialize chat with history
       const chat = model.startChat({ 
         history,
-        generationConfig: currentConfig
+        generationConfig
       });
 
+      // If there's a system prompt, prepend it to the user's message
+      const userPrompt = currentConfig.systemPrompt 
+        ? `${currentConfig.systemPrompt}\n\nUser: ${prompt}`
+        : prompt;
+
       // Use streaming for better user experience with long responses
-      const result = await chat.sendMessageStream(prompt);
+      const result = await chat.sendMessageStream(userPrompt);
       let fullResponse = '';
       let hasAddedInitialMessage = false;
       
