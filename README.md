@@ -78,7 +78,7 @@ Ensure you have the following installed:
 ```bash
 git clone https://github.com/Snippersstooth/AgentKing.git
 cd AgentKing
-npm install
+npm install --legacy-peer-deps 
 ```
 
 2. **Setup Backend:**
